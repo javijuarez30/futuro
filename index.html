@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tecnología del Futuro</title>
+  <meta name="description" content="Página estática moderna sobre la tecnología del futuro con HTML, CSS y JavaScript." />
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --bg:#050816;
+      --bg2:#0b1229;
+      --panel:rgba(255,255,255,0.06);
+      --panel-strong:rgba(255,255,255,0.1);
+      --text:#f4f7ff;
+      --muted:#aab6d3;
+      --cyan:#00e5ff;
+      --violet:#8b5cf6;
+      --blue:#3b82f6;
+      --green:#22c55e;
+      --border:rgba(255,255,255,0.12);
+      --shadow:0 20px 40px rgba(0,0,0,0.35);
+      --radius:22px;
+      --max:1240px;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0,229,255,0.12), transparent 25%),
+        radial-gradient(circle at 80% 10%, rgba(139,92,246,0.16), transparent 22%),
+        radial-gradient(circle at 50% 80%, rgba(59,130,246,0.12), transparent 30%),
+        linear-gradient(180deg, #040714 0%, #091126 45%, #050816 100%);
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max);
+      margin:auto;
+      padding:0 22px;
+    }
+
+    /* partículas de fondo */
+    .background-grid{
+      position:fixed;
+      inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size:40px 40px;
+      mask-image:linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.2));
+      pointer-events:none;
+      z-index:-2;
+    }
+
+    .orb{
+      position:fixed;
+      border-radius:50%;
+      filter:blur(70px);
+      opacity:0.45;
+      pointer-events:none;
+      z-index:-1;
+      animation:floatOrb 10s ease-in-out infinite;
+    }
+
+    .orb1{
+      width:260px;
+      height:260px;
+      left:4%;
+      top:8%;
+      background:rgba(0,229,255,0.18);
+    }
+
+    .orb2{
+      width:320px;
+      height:320px;
+      right:6%;
+      top:18%;
+      background:rgba(139,92,246,0.16);
+      animation-delay:1.4s;
+    }
+
+    .orb3{
+      width:260px;
+      height:260px;
+      left:35%;
+      bottom:8%;
+      background:rgba(59,130,246,0.14);
+      animation-delay:2.2s;
+    }
+
+    @keyframes floatOrb{
+      0%,100%{ transform:translateY(0) translateX(0); }
+      50%{ transform:translateY(-18px) translateX(10px); }
+    }
+
+    /* header */
+    .header{
+      position:sticky;
+      top:0;
+      z-index:999;
+      backdrop-filter:blur(14px);
+      background:rgba(5,8,22,0.72);
+      border-bottom:1px solid var(--border);
+    }
+
+    .nav{
+      min-height:78px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+    }
+
+    .logo{
+      font-size:1.35rem;
+      font-weight:800;
+      letter-spacing:0.5px;
+    }
+
+    .logo span{
+      color:var(--cyan);
+    }
+
+    .menu{
+      display:flex;
+      align-items:center;
+      gap:26px;
+    }
+
+    .menu a{
+      color:var(--muted);
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .menu a:hover{
+      color:#fff;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      border:none;
+      cursor:pointer;
+      padding:14px 22px;
+      border-radius:14px;
+      font-weight:700;
+      transition:0.3s;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg, var(--cyan), var(--violet));
+      color:#07111f;
+      box-shadow:var(--shadow);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px) scale(1.02);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,0.04);
+      border:1px solid var(--border);
+      color:#fff;
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,0.08);
+    }
+
+    .hamburger{
+      display:none;
+      flex-direction:column;
+      gap:5px;
+      cursor:pointer;
+    }
+
+    .hamburger span{
+      width:27px;
+      height:3px;
+      border-radius:5px;
+      background:#fff;
+    }
+
+    /* hero */
+    .hero{
+      padding:90px 0 60px;
+      position:relative;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.05fr 0.95fr;
+      gap:36px;
+      align-items:center;
+    }
+
+    .eyebrow{
+      display:inline-block;
+      padding:9px 16px;
+      border-radius:999px;
+      border:1px solid rgba(0,229,255,0.22);
+      background:rgba(0,229,255,0.09);
+      color:#d8fbff;
+      font-weight:700;
+      margin-bottom:20px;
+    }
+
+    .hero h1{
+      font-size:clamp(2.5rem, 5vw, 4.8rem);
+      line-height:1.04;
+      margin-bottom:18px;
+    }
+
+    .gradient-text{
+      background:linear-gradient(90deg, var(--cyan), #7dd3fc, var(--violet));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .hero p{
+      color:var(--muted);
+      font-size:1.08rem;
+      max-width:650px;
+      margin-bottom:28px;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-bottom:34px;
+    }
+
+    .hero-mini-stats{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:16px;
+    }
+
+    .mini-stat{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:18px;
+      box-shadow:var(--shadow);
+    }
+
+    .mini-stat strong{
+      display:block;
+      font-size:1.8rem;
+      margin-bottom:6px;
+      color:#fff;
+    }
+
+    .mini-stat span{
+      color:var(--muted);
+      font-size:0.92rem;
+    }
+
+    .hero-visual{
+      position:relative;
+      min-height:520px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .planet-ring{
+      position:absolute;
+      width:420px;
+      height:420px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,0.12);
+      animation:spin 18s linear infinite;
+    }
+
+    .planet-ring::before,
+    .planet-ring::after{
+      content:"";
+      position:absolute;
+      width:16px;
+      height:16px;
+      border-radius:50%;
+      background:linear-gradient(135deg, var(--cyan), #fff);
+      box-shadow:0 0 22px rgba(0,229,255,0.8);
+    }
+
+    .planet-ring::before{
+      top:32px;
+      left:70px;
+    }
+
+    .planet-ring::after{
+      right:58px;
+      bottom:58px;
+      background:linear-gradient(135deg, var(--violet), #fff);
+      box-shadow:0 0 22px rgba(139,92,246,0.8);
+    }
+
+    @keyframes spin{
+      from{ transform:rotate(0deg); }
+      to{ transform:rotate(360deg); }
+    }
+
+    .core-card{
+      position:relative;
+      width:min(100%, 420px);
+      background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border:1px solid var(--border);
+      border-radius:28px;
+      padding:26px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .core-card::before{
+      content:"";
+      position:absolute;
+      inset:auto -60px -60px auto;
+      width:180px;
+      height:180px;
+      background:rgba(0,229,255,0.12);
+      filter:blur(40px);
+      border-radius:50%;
+    }
+
+    .hud-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:22px;
+      position:relative;
+      z-index:1;
+    }
+
+    .chip{
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      color:#dce7ff;
+      font-size:0.9rem;
+      font-weight:700;
+    }
+
+    .hud-screen{
+      position:relative;
+      z-index:1;
+      display:grid;
+      gap:14px;
+    }
+
+    .hud-block{
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:18px;
+      padding:18px;
+    }
+
+    .hud-label{
+      color:#c6d3ef;
+      font-size:0.9rem;
+      margin-bottom:8px;
+      display:block;
+    }
+
+    .progress{
+      width:100%;
+      height:10px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.08);
+      overflow:hidden;
+    }
+
+    .progress span{
+      display:block;
+      height:100%;
+      width:0;
+      border-radius:999px;
+      background:linear-gradient(90deg, var(--cyan), var(--violet));
+      transition:width 1.6s ease;
+    }
+
+    .radar{
+      height:150px;
+      border-radius:18px;
+      background:
+        radial-gradient(circle at center, rgba(0,229,255,0.16), transparent 55%),
+        repeating-radial-gradient(circle at center, rgba(255,255,255,0.08) 0 1px, transparent 1px 26px),
+        linear-gradient(180deg, rgba(10,20,42,0.8), rgba(7,13,28,0.95));
+      position:relative;
+      overflow:hidden;
+    }
+
+    .radar::after{
+      content:"";
+      position:absolute;
+      width:50%;
+      height:2px;
+      background:linear-gradient(90deg, rgba(0,229,255,0), rgba(0,229,255,0.95));
+      top:50%;
+      left:50%;
+      transform-origin:left center;
+      animation:scan 3s linear infinite;
+      box-shadow:0 0 18px rgba(0,229,255,0.7);
+    }
+
+    @keyframes scan{
+      from{ transform:rotate(0deg); }
+      to{ transform:rotate(360deg); }
+    }
+
+    /* sections */
+    section{
+      padding:82px 0;
+    }
+
+    .section-head{
+      text-align:center;
+      margin-bottom:46px;
+    }
+
+    .section-head h2{
+      font-size:2.2rem;
+      margin-bottom:12px;
+    }
+
+    .section-head p{
+      color:var(--muted);
+      max-width:760px;
+      margin:auto;
+    }
+
+    /* cards */
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:24px;
+    }
+
+    .glass-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+      border:1px solid var(--border);
+      border-radius:24px;
+      padding:28px;
+      box-shadow:var(--shadow);
+      transition:0.35s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .glass-card:hover{
+      transform:translateY(-8px);
+      border-color:rgba(0,229,255,0.25);
+    }
+
+    .glass-card::before{
+      content:"";
+      position:absolute;
+      width:140px;
+      height:140px;
+      right:-40px;
+      top:-40px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.04);
+      filter:blur(20px);
+    }
+
+    .icon-box{
+      width:66px;
+      height:66px;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.7rem;
+      margin-bottom:18px;
+      background:linear-gradient(135deg, rgba(0,229,255,0.2), rgba(139,92,246,0.18));
+      border:1px solid rgba(255,255,255,0.12);
+    }
+
+    .glass-card h3{
+      margin-bottom:12px;
+      font-size:1.25rem;
+    }
+
+    .glass-card p{
+      color:var(--muted);
+    }
+
+    /* timeline */
+    .timeline{
+      display:grid;
+      gap:18px;
+      max-width:900px;
+      margin:auto;
+    }
+
+    .timeline-item{
+      display:grid;
+      grid-template-columns:120px 1fr;
+      gap:22px;
+      align-items:start;
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:22px;
+      padding:22px;
+    }
+
+    .timeline-year{
+      font-size:1.4rem;
+      font-weight:800;
+      color:var(--cyan);
+    }
+
+    .timeline-content h3{
+      margin-bottom:8px;
+    }
+
+    .timeline-content p{
+      color:var(--muted);
+    }
+
+    /* metrics */
+    .metrics{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:20px;
+    }
+
+    .metric{
+      text-align:center;
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:26px 18px;
+      box-shadow:var(--shadow);
+    }
+
+    .metric .number{
+      font-size:2.2rem;
+      font-weight:800;
+      display:block;
+      margin-bottom:8px;
+      color:#fff;
+    }
+
+    .metric p{
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* tabs */
+    .tabs-wrap{
+      max-width:1000px;
+      margin:auto;
+    }
+
+    .tabs-nav{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-bottom:22px;
+    }
+
+    .tab-btn{
+      background:rgba(255,255,255,0.05);
+      color:#fff;
+      border:1px solid var(--border);
+      padding:12px 18px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:700;
+      transition:0.3s;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover{
+      background:linear-gradient(135deg, rgba(0,229,255,0.22), rgba(139,92,246,0.2));
+      border-color:rgba(0,229,255,0.22);
+    }
+
+    .tab-panel{
+      display:none;
+      background:linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+      border:1px solid var(--border);
+      border-radius:24px;
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+
+    .tab-panel.active{
+      display:block;
+      animation:fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn{
+      from{ opacity:0; transform:translateY(10px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    .panel-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
+      align-items:center;
+    }
+
+    .future-box{
+      min-height:220px;
+      border-radius:24px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(0,229,255,0.18), transparent 25%),
+        radial-gradient(circle at 75% 25%, rgba(139,92,246,0.18), transparent 20%),
+        linear-gradient(135deg, #0c1430, #111d40 50%, #091126);
+      border:1px solid rgba(255,255,255,0.08);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.3rem;
+      font-weight:800;
+      letter-spacing:1px;
+      text-align:center;
+      padding:20px;
+    }
+
+    /* cta */
+    .cta-box{
+      max-width:1080px;
+      margin:auto;
+      padding:48px 28px;
+      border-radius:28px;
+      background:linear-gradient(135deg, rgba(0,229,255,0.12), rgba(139,92,246,0.12));
+      border:1px solid rgba(255,255,255,0.12);
+      text-align:center;
+      box-shadow:var(--shadow);
+    }
+
+    .cta-box h2{
+      font-size:2.2rem;
+      margin-bottom:12px;
+    }
+
+    .cta-box p{
+      max-width:760px;
+      margin:0 auto 22px;
+      color:var(--muted);
+    }
+
+    /* footer */
+    .footer{
+      border-top:1px solid var(--border);
+      background:rgba(255,255,255,0.03);
+      padding:26px 0;
+    }
+
+    .footer-wrap{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .footer p{
+      color:var(--muted);
+    }
+
+    .social{
+      display:flex;
+      gap:12px;
+    }
+
+    .social a{
+      width:42px;
+      height:42px;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(255,255,255,0.05);
+      border:1px solid var(--border);
+      transition:0.3s;
+    }
+
+    .social a:hover{
+      transform:translateY(-3px);
+      background:rgba(255,255,255,0.1);
+    }
+
+    /* reveal */
+    .reveal{
+      opacity:0;
+      transform:translateY(28px);
+      transition:0.8s ease;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* responsive */
+    @media (max-width: 1100px){
+      .hero-grid,
+      .grid-3,
+      .metrics,
+      .panel-grid{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .metrics{
+        gap:18px;
+      }
+    }
+
+    @media (max-width: 820px){
+      .menu{
+        position:absolute;
+        top:78px;
+        right:22px;
+        width:260px;
+        background:#0b1229;
+        border:1px solid var(--border);
+        border-radius:18px;
+        padding:18px;
+        display:none;
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .menu.active{
+        display:flex;
+      }
+
+      .hamburger{
+        display:flex;
+      }
+
+      .hero-grid,
+      .grid-3,
+      .metrics,
+      .panel-grid,
+      .hero-mini-stats{
+        grid-template-columns:1fr;
+      }
+
+      .timeline-item{
+        grid-template-columns:1fr;
+        gap:10px;
+      }
+
+      .hero{
+        padding-top:68px;
+      }
+
+      .hero-visual{
+        min-height:420px;
+      }
+
+      .planet-ring{
+        width:300px;
+        height:300px;
+      }
+
+      .section-head h2,
+      .cta-box h2{
+        font-size:1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <header class="header">
+    <div class="container nav">
+      <a href="#" class="logo">Future<span>Tech</span></a>
+
+      <nav class="menu" id="menu">
+        <a href="#inicio">Inicio</a>
+        <a href="#innovacion">Innovación</a>
+        <a href="#horizonte">Horizonte</a>
+        <a href="#sectores">Sectores</a>
+        <a href="#vision">Visión</a>
+        <a href="#contacto" class="btn btn-primary">Explorar</a>
+      </nav>
+
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">La nueva era digital ya está en marcha</span>
+          <h1>La <span class="gradient-text">tecnología del futuro</span> transformará cómo vivimos, trabajamos y creamos</h1>
+          <p>
+            Inteligencia artificial, ciudades conectadas, automatización avanzada, salud digital,
+            energía inteligente y experiencias inmersivas definirán el próximo gran salto de la humanidad.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#innovacion" class="btn btn-primary">Descubrir tendencias</a>
+            <a href="#vision" class="btn btn-secondary">Ver visión futura</a>
+          </div>
+
+          <div class="hero-mini-stats">
+            <div class="mini-stat">
+              <strong class="counter" data-target="12">0</strong>
+              <span>Tecnologías clave</span>
+            </div>
+            <div class="mini-stat">
+              <strong class="counter" data-target="85">0</strong>
+              <span>% automatización esperada</span>
+            </div>
+            <div class="mini-stat">
+              <strong class="counter" data-target="24">0</strong>
+              <span>Horas conectados al mundo digital</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="planet-ring"></div>
+
+          <div class="core-card">
+            <div class="hud-top">
+              <span class="chip">Sistema del mañana</span>
+              <span class="chip">Estado: Activo</span>
+            </div>
+
+            <div class="hud-screen">
+              <div class="hud-block">
+                <span class="hud-label">Progreso de integración IA</span>
+                <div class="progress"><span class="bar" data-width="92%"></span></div>
+              </div>
+
+              <div class="hud-block">
+                <span class="hud-label">Red de ciudades inteligentes</span>
+                <div class="progress"><span class="bar" data-width="84%"></span></div>
+              </div>
+
+              <div class="hud-block">
+                <span class="hud-label">Conectividad humana + máquina</span>
+                <div class="progress"><span class="bar" data-width="76%"></span></div>
+              </div>
+
+              <div class="radar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="innovacion">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Innovaciones que cambiarán el mundo</h2>
+          <p>
+            Estas áreas concentran gran parte de la evolución tecnológica que marcará los próximos años.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="glass-card reveal">
+            <div class="icon-box">🤖</div>
+            <h3>Inteligencia artificial avanzada</h3>
+            <p>
+              Sistemas capaces de asistir, crear, analizar, automatizar procesos y colaborar con las personas
+              en prácticamente todos los sectores.
+            </p>
+          </article>
+
+          <article class="glass-card reveal">
+            <div class="icon-box">🧬</div>
+            <h3>Biotecnología digital</h3>
+            <p>
+              Diagnósticos más rápidos, medicina personalizada, monitoreo continuo y tratamientos guiados por datos.
+            </p>
+          </article>
+
+          <article class="glass-card reveal">
+            <div class="icon-box">🌐</div>
+            <h3>Internet ubicuo</h3>
+            <p>
+              Dispositivos, objetos, edificios, vehículos y servicios conectados en tiempo real mediante redes inteligentes.
+            </p>
+          </article>
+
+          <article class="glass-card reveal">
+            <div class="icon-box">🚀</div>
+            <h3>Movilidad autónoma</h3>
+            <p>
+              Vehículos inteligentes, transporte asistido por IA y sistemas logísticos coordinados digitalmente.
+            </p>
+          </article>
+
+          <article class="glass-card reveal">
+            <div class="icon-box">🕶️</div>
+            <h3>Experiencias inmersivas</h3>
+            <p>
+              Realidad aumentada, virtual y espacios híbridos para formación, trabajo, entretenimiento y comercio.
+            </p>
+          </article>
+
+          <article class="glass-card reveal">
+            <div class="icon-box">⚡</div>
+            <h3>Energía inteligente</h3>
+            <p>
+              Redes energéticas optimizadas, consumo eficiente y soluciones sostenibles apoyadas por automatización.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="horizonte">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Horizonte tecnológico</h2>
+          <p>
+            Una visión simple de cómo podrían evolucionar las capacidades tecnológicas en los próximos años.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-year">2026</div>
+            <div class="timeline-content">
+              <h3>Automatización más accesible</h3>
+              <p>
+                Herramientas inteligentes se integran en tareas cotidianas, empresas, educación y atención al cliente.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-year">2030</div>
+            <div class="timeline-content">
+              <h3>Ciudades mucho más conectadas</h3>
+              <p>
+                Tráfico, iluminación, seguridad, consumo energético y servicios públicos operan con más inteligencia.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-year">2035</div>
+            <div class="timeline-content">
+              <h3>Interacción humano-máquina natural</h3>
+              <p>
+                Interfaces conversacionales, asistentes personales avanzados y entornos digitales hiperpersonalizados.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-year">2040</div>
+            <div class="timeline-content">
+              <h3>Entornos inteligentes integrales</h3>
+              <p>
+                Viviendas, hospitales, transportes y lugares de trabajo coordinados por ecosistemas tecnológicos completos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Impacto estimado</h2>
+          <p>
+            La evolución digital afectará productividad, conectividad, experiencia y capacidad de innovación.
+          </p>
+        </div>
+
+        <div class="metrics">
+          <div class="metric reveal">
+            <span class="number counter" data-target="300">0</span>
+            <p>Millones de dispositivos conectados</p>
+          </div>
+          <div class="metric reveal">
+            <span class="number counter" data-target="70">0</span>
+            <p>Procesos con apoyo inteligente</p>
+          </div>
+          <div class="metric reveal">
+            <span class="number counter" data-target="95">0</span>
+            <p>Servicios digitalizados</p>
+          </div>
+          <div class="metric reveal">
+            <span class="number counter" data-target="40">0</span>
+            <p>Mejora de eficiencia esperada</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sectores">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Sectores transformados por la tecnología</h2>
+          <p>
+            La innovación no se limita a una sola industria: impacta la vida diaria y los modelos de negocio.
+          </p>
+        </div>
+
+        <div class="tabs-wrap">
+          <div class="tabs-nav reveal">
+            <button class="tab-btn active" data-tab="tab1">Salud</button>
+            <button class="tab-btn" data-tab="tab2">Educación</button>
+            <button class="tab-btn" data-tab="tab3">Industria</button>
+            <button class="tab-btn" data-tab="tab4">Ciudades</button>
+          </div>
+
+          <div class="tab-panel active reveal" id="tab1">
+            <div class="panel-grid">
+              <div>
+                <h3>Salud inteligente</h3>
+                <p>
+                  La medicina del futuro combinará análisis predictivo, sensores, automatización y plataformas
+                  digitales para mejorar prevención, seguimiento y tratamientos personalizados.
+                </p>
+              </div>
+              <div class="future-box">MONITOREO · DIAGNÓSTICO · PREVENCIÓN</div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab2">
+            <div class="panel-grid">
+              <div>
+                <h3>Educación adaptativa</h3>
+                <p>
+                  Los sistemas educativos podrán personalizar contenidos, ritmo de aprendizaje y experiencias
+                  interactivas según el perfil y progreso de cada estudiante.
+                </p>
+              </div>
+              <div class="future-box">APRENDIZAJE · IA · ENTORNOS INMERSIVOS</div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab3">
+            <div class="panel-grid">
+              <div>
+                <h3>Industria conectada</h3>
+                <p>
+                  Producción automatizada, mantenimiento predictivo y datos en tiempo real harán procesos más
+                  eficientes, seguros y precisos.
+                </p>
+              </div>
+              <div class="future-box">ROBÓTICA · DATOS · EFICIENCIA</div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab4">
+            <div class="panel-grid">
+              <div>
+                <h3>Ciudades inteligentes</h3>
+                <p>
+                  El futuro urbano integrará transporte, seguridad, energía, servicios y sostenibilidad en una
+                  única red de gestión conectada.
+                </p>
+              </div>
+              <div class="future-box">MOVILIDAD · ENERGÍA · SERVICIOS URBANOS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vision">
+      <div class="container">
+        <div class="cta-box reveal">
+          <h2>El futuro no será solo más digital, será más inteligente</h2>
+          <p>
+            La verdadera evolución tecnológica estará en cómo las herramientas se integren de forma natural
+            con las personas para amplificar creatividad, bienestar, productividad y conexión con el mundo.
+          </p>
+          <a href="#inicio" class="btn btn-primary">Volver arriba</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacto">
+    <div class="container footer-wrap">
+      <p>© 2026 FutureTech · Página demo sobre la tecnología del futuro</p>
+      <div class="social">
+        <a href="#">AI</a>
+        <a href="#">XR</a>
+        <a href="#">IoT</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // menú móvil
+    const hamburger = document.getElementById("hamburger");
+    const menu = document.getElementById("menu");
+
+    hamburger.addEventListener("click", () => {
+      menu.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".menu a").forEach(link => {
+      link.addEventListener("click", () => {
+        menu.classList.remove("active");
+      });
+    });
+
+    // reveal on scroll
+    const reveals = document.querySelectorAll(".reveal");
+    const counters = document.querySelectorAll(".counter");
+    const bars = document.querySelectorAll(".bar");
+    let countersStarted = false;
+    let barsStarted = false;
+
+    function animateCounters() {
+      counters.forEach(counter => {
+        const target = +counter.dataset.target;
+        let current = 0;
+        const increment = Math.max(1, Math.ceil(target / 70));
+
+        function update() {
+          current += increment;
+          if (current >= target) {
+            counter.textContent = target;
+          } else {
+            counter.textContent = current;
+            requestAnimationFrame(update);
+          }
+        }
+        update();
+      });
+    }
+
+    function animateBars() {
+      bars.forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+    }
+
+    function onScrollReveal() {
+      const trigger = window.innerHeight * 0.88;
+
+      reveals.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < trigger) {
+          el.classList.add("active");
+        }
+      });
+
+      const heroStats = document.querySelector(".hero-mini-stats");
+      if (heroStats) {
+        const top = heroStats.getBoundingClientRect().top;
+        if (top < trigger && !countersStarted) {
+          countersStarted = true;
+          animateCounters();
+        }
+      }
+
+      const hudScreen = document.querySelector(".hud-screen");
+      if (hudScreen) {
+        const top = hudScreen.getBoundingClientRect().top;
+        if (top < trigger && !barsStarted) {
+          barsStarted = true;
+          animateBars();
+        }
+      }
+    }
+
+    window.addEventListener("scroll", onScrollReveal);
+    window.addEventListener("load", onScrollReveal);
+
+    // tabs
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    tabButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const target = button.dataset.tab;
+
+        tabButtons.forEach(btn => btn.classList.remove("active"));
+        tabPanels.forEach(panel => panel.classList.remove("active"));
+
+        button.classList.add("active");
+        document.getElementById(target).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
